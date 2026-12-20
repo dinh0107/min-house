@@ -1,6 +1,6 @@
 kind: wasmer.io/App.v0
 # Thay <your-wasmer-username> bằng tên tài khoản Wasmer của bạn trước khi chạy `wasmer deploy`
-owner: <your-wasmer-username>
+owner: duongvandinh01070107
 name: min-house
 package: .
 

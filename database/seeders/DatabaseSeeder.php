@@ -32,7 +32,14 @@ class DatabaseSeeder extends Seeder
             ],
         );
 
-        Setting::setMany(Setting::defaults());
+        $this->seedCatalog();
+    }
+
+    public function seedCatalog(bool $seedSettings = true): void
+    {
+        if ($seedSettings) {
+            Setting::setMany(Setting::defaults());
+        }
 
         $categoriesData = [
             ['name' => 'Đầm Thiết Kế', 'slug' => 'dam-thiet-ke', 'description' => 'Đầm dài, đầm midi dự tiệc & công sở giá sỉ.', 'sort_order' => 1],

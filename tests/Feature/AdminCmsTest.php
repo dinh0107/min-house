@@ -154,4 +154,30 @@ class AdminCmsTest extends TestCase
             ->assertSee('XXL')
             ->assertSee('69 – 75');
     }
+
+    public function test_bootstrap_migration_creates_initial_admin_and_catalog_only_when_empty(): void
+    {
+        $migration = require database_path('migrations/2026_12_20_000005_bootstrap_initial_admin_and_catalog.php');
+
+        $migration::bootstrapIfEmpty();
+
+        $admin = User::query()->where('email', 'admin@minhouse.vn')->firstOrFail();
+        $this->assertTrue((bool) $admin->is_admin);
+        $this->assertTrue(Hash::check('Admin@123', $admin->password));
+        $this->assertGreaterThan(0, Category::query()->count());
+        $this->assertGreaterThan(0, Product::query()->count());
+        $this->assertSame('Min House', Setting::getValue('site_name'));
+
+        // Running again must not reset admin password or overwrite customized settings/catalog.
+        $admin->update(['password' => Hash::make('CustomPass#999')]);
+        Setting::setMany(['site_name' => 'Min House Custom']);
+        $countBefore = Product::query()->count();
+
+        $migration::bootstrapIfEmpty('other@minhouse.vn', 'OtherPass');
+
+        $this->assertSame(1, User::query()->where('is_admin', true)->count());
+        $this->assertTrue(Hash::check('CustomPass#999', $admin->fresh()->password));
+        $this->assertSame('Min House Custom', Setting::getValue('site_name'));
+        $this->assertSame($countBefore, Product::query()->count());
+    }
 }
