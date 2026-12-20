@@ -91,4 +91,15 @@ class WholesaleCatalogTest extends TestCase
         $this->assertSame(355000, $product->unitPriceForQuantity(20));
         $this->assertSame(320000, $product->unitPriceForQuantity(50));
     }
+
+    public function test_media_url_resolves_bundled_external_and_configured_media_disk_paths(): void
+    {
+        $this->assertSame('https://cdn.example.com/a.jpg', Product::mediaUrl('https://cdn.example.com/a.jpg'));
+        $this->assertStringEndsWith('/images/fashion/hero-lookbook.jpg', Product::mediaUrl('images/fashion/hero-lookbook.jpg'));
+
+        config()->set('filesystems.media_disk', 'public');
+        // Bundled repo images stay local even when media_disk switches away from public_root.
+        $this->assertStringEndsWith('/images/fashion/hero-lookbook.jpg', Product::mediaUrl('images/fashion/hero-lookbook.jpg'));
+        $this->assertStringEndsWith('/storage/uploads/products/test.jpg', Product::mediaUrl('uploads/products/test.jpg'));
+    }
 }

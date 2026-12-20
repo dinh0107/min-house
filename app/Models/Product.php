@@ -133,13 +133,31 @@ class Product extends Model
 
     public function imageUrl(): string
     {
-        if (! $this->image) {
-            return asset('images/placeholder.svg');
+        return self::mediaUrl($this->image);
+    }
+
+    public static function mediaUrl(?string $path, string $fallback = 'images/placeholder.svg'): string
+    {
+        if (! $path) {
+            return asset($fallback);
         }
 
-        return str_starts_with($this->image, 'http')
-            ? $this->image
-            : asset(ltrim($this->image, '/'));
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        $clean = ltrim($path, '/');
+
+        // Bundled storefront assets under public/images always resolve locally even when MEDIA_DISK=s3.
+        if (str_starts_with($clean, 'images/')) {
+            return asset($clean);
+        }
+
+        $disk = (string) config('filesystems.media_disk', 'public_root');
+
+        return $disk === 'public_root'
+            ? asset($clean)
+            : Storage::disk($disk)->url($clean);
     }
 
     public static function formatVnd(int $amount): string
