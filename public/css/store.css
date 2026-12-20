@@ -182,29 +182,53 @@ textarea:focus-visible {
     color: var(--ws-brand-dark);
 }
 
-.ws-zalo-float {
+.ws-float-stack {
     position: fixed;
-    right: 1.25rem;
+    right: 1.15rem;
     bottom: 1.25rem;
     z-index: 1080;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.ws-float-hotline,
+.ws-float-zalo {
+    width: 48px;
+    height: 48px;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem 0.5rem 0.55rem;
-    border-radius: 999px;
-    background-color: #FFFFFF;
-    border: 1px solid var(--ws-border);
-    color: var(--ws-zalo);
-    font-size: 0.84rem;
-    font-weight: 700;
+    justify-content: center;
     text-decoration: none;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
     transition: transform 0.15s ease;
 }
 
-.ws-zalo-float:hover {
+.ws-float-hotline {
+    background-color: var(--ws-brand);
+    color: #FFFFFF;
+    font-size: 1.2rem;
+}
+
+.ws-float-hotline:hover {
     transform: translateY(-2px);
-    color: var(--ws-zalo);
+    color: #FFFFFF;
+}
+
+.ws-float-zalo {
+    overflow: hidden;
+    background-color: transparent;
+}
+
+.ws-float-zalo:hover {
+    transform: translateY(-2px);
+}
+
+.ws-float-zalo-img {
+    width: 48px;
+    height: 48px;
+    display: block;
 }
 
 .nh-nav-toggle {

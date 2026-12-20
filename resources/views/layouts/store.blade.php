@@ -15,6 +15,7 @@
 <body class="d-flex flex-column min-vh-100">
     @php
         $zaloDisplay = $settings['zalo_phone'] ?? '0901 234 567';
+        $telDigits = preg_replace('/\D+/', '', (string) $zaloDisplay) ?: '0901234567';
         $zaloHref = $zaloUrl ?? \App\Http\Controllers\StoreController::resolveZaloUrl($settings ?? []);
         $footerPolicyLines = \App\Models\Setting::splitLines((string) ($settings['footer_policy_lines'] ?? ''));
     @endphp
@@ -142,11 +143,15 @@
         </div>
     </footer>
 
-    <!-- Floating Direct Zalo Quick Button -->
-    <a href="{{ $zaloHref }}" target="_blank" rel="noopener" class="ws-zalo-float" aria-label="Nhắn Zalo lấy sỉ {{ $settings['site_name'] ?? 'Min House' }}">
-        <img src="{{ asset('images/zalo-logo.svg') }}" alt="Zalo" class="ws-zalo-icon ws-zalo-icon-lg">
-        <span>Zalo Sỉ</span>
-    </a>
+    <!-- Floating Icon-Only Quick CTAs: Hotline + Zalo -->
+    <div class="ws-float-stack" aria-label="Liên hệ nhanh">
+        <a href="tel:{{ $telDigits }}" class="ws-float-hotline" title="Gọi Hotline {{ $zaloDisplay }}" aria-label="Gọi Hotline {{ $zaloDisplay }}">
+            <i class="bi bi-telephone-fill"></i>
+        </a>
+        <a href="{{ $zaloHref }}" target="_blank" rel="noopener" class="ws-float-zalo" title="Nhắn Zalo {{ $zaloDisplay }}" aria-label="Nhắn Zalo {{ $zaloDisplay }}">
+            <img src="{{ asset('images/zalo-logo.svg') }}" alt="Zalo" class="ws-float-zalo-img">
+        </a>
+    </div>
 
     <div id="shopToastWrap" class="ws-toast-wrap" aria-live="polite"></div>
 
