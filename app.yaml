@@ -1,0 +1,23 @@
+kind: wasmer.io/App.v0
+# Thay <your-wasmer-username> bằng tên tài khoản Wasmer của bạn trước khi chạy `wasmer deploy`
+owner: <your-wasmer-username>
+name: min-house
+package: .
+
+env:
+  APP_NAME: "Min House"
+  APP_ENV: "production"
+  APP_DEBUG: "false"
+  APP_LOCALE: "vi"
+  APP_TIMEZONE: "Asia/Ho_Chi_Minh"
+  LOG_CHANNEL: "stderr"
+  SESSION_DRIVER: "cookie"
+  CACHE_STORE: "array"
+  QUEUE_CONNECTION: "sync"
+  # Đổi MEDIA_DISK thành "s3" khi cấu hình Cloudflare R2 / AWS S3 để giữ ảnh upload bền vững trên Edge
+  MEDIA_DISK: "public_root"
+
+capabilities:
+  instaboot:
+    requests:
+      - path: /

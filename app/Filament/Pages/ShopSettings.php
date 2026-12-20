@@ -133,7 +133,8 @@ class ShopSettings extends Page
                                         FileUpload::make('hero_image')
                                             ->label('Ảnh Lookbook Hero')
                                             ->image()
-                                            ->disk('public_root')
+                                            ->disk(fn (): string => (string) config('filesystems.media_disk', 'public_root'))
+                                            ->visibility('public')
                                             ->directory('uploads/banners')
                                             ->maxSize(3072)
                                             ->columnSpanFull(),

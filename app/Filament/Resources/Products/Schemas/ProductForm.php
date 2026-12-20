@@ -183,7 +183,8 @@ class ProductForm
                         FileUpload::make('image')
                             ->label('Ảnh sản phẩm tỷ lệ dọc 2:3')
                             ->image()
-                            ->disk('public_root')
+                            ->disk(fn (): string => (string) config('filesystems.media_disk', 'public_root'))
+                            ->visibility('public')
                             ->directory('uploads/products')
                             ->maxSize(2048),
                         TextInput::make('short_description')

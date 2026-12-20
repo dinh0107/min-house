@@ -4,8 +4,7 @@
 
 @section('content')
     @php
-        $heroImage = $settings['hero_image'] ?? 'images/fashion/hero-lookbook.jpg';
-        $heroSrc = str_starts_with($heroImage, 'http') ? $heroImage : asset(ltrim($heroImage, '/'));
+        $heroSrc = \App\Models\Product::mediaUrl($settings['hero_image'] ?? null, 'images/fashion/hero-lookbook.jpg');
         $zaloHref = $zaloUrl ?? \App\Http\Controllers\StoreController::resolveZaloUrl($settings ?? []);
         $siteName = $settings['site_name'] ?? 'Min House';
         $heroMetrics = is_array($settings['hero_metrics'] ?? null) ? $settings['hero_metrics'] : [];

@@ -23,9 +23,9 @@ class ProductsTable
             ->columns([
                 ImageColumn::make('image')
                     ->label('Ảnh')
-                    ->disk('public_root')
-                    ->width(44)
-                    ->height(66),
+                    ->getStateUsing(fn (Product $record): string => $record->imageUrl())
+                    ->imageWidth(44)
+                    ->imageHeight(66),
                 TextColumn::make('name')
                     ->label('Mẫu sản phẩm')
                     ->description(fn (Product $record): string => 'SKU: '.$record->sku)
