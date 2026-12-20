@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Ảnh sản phẩm">
+  <rect width="800" height="600" fill="#F2EFEA"/>
+  <rect x="290" y="190" width="220" height="220" rx="16" fill="#E5DFD6"/>
+  <circle cx="360" cy="265" r="22" fill="#C4B8A8"/>
+  <path d="M310 375 L380 305 L430 350 L465 320 L495 375 Z" fill="#B0A290"/>
+</svg>
