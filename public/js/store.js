@@ -133,43 +133,17 @@
         }
     });
 
-    // Request browser geolocation once per session on storefront visit
+    // Request browser geolocation once per session and record it for admin only (no public header badge)
     const locationEndpoint = window.VISITOR_LOCATION_URL || '';
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
     const LOCATION_CACHE_KEY = 'mh_visitor_location_v1';
 
-    function renderLocationBadge(label) {
-        const badge = document.getElementById('visitorLocationBadge');
-        const text = document.getElementById('visitorLocationText');
-        if (!badge || !text || !label) return;
-        text.textContent = label;
-        badge.classList.remove('d-none');
-    }
-
-    function captureVisitorLocation(force) {
-        if (!locationEndpoint || !('geolocation' in navigator)) return;
-
-        if (!force) {
-            const cached = window.sessionStorage.getItem(LOCATION_CACHE_KEY);
-            if (cached) {
-                if (cached !== 'denied') {
-                    renderLocationBadge(cached);
-                }
-                return;
-            }
-        }
-
+    if (locationEndpoint && 'geolocation' in navigator && !window.sessionStorage.getItem(LOCATION_CACHE_KEY)) {
         navigator.geolocation.getCurrentPosition(
             async (pos) => {
-                const payload = {
-                    latitude: pos.coords.latitude,
-                    longitude: pos.coords.longitude,
-                    accuracy: pos.coords.accuracy,
-                    page_url: window.location.pathname + window.location.search,
-                };
-
+                window.sessionStorage.setItem(LOCATION_CACHE_KEY, 'sent');
                 try {
-                    const res = await fetch(locationEndpoint, {
+                    await fetch(locationEndpoint, {
                         method: 'POST',
                         headers: {
                             'Accept': 'application/json',
@@ -177,13 +151,13 @@
                             'X-CSRF-TOKEN': csrfToken,
                             'X-Requested-With': 'XMLHttpRequest',
                         },
-                        body: JSON.stringify(payload),
+                        body: JSON.stringify({
+                            latitude: pos.coords.latitude,
+                            longitude: pos.coords.longitude,
+                            accuracy: pos.coords.accuracy,
+                            page_url: window.location.pathname + window.location.search,
+                        }),
                     });
-
-                    const data = await res.json().catch(() => ({}));
-                    const label = data.address || `${payload.latitude.toFixed(4)}, ${payload.longitude.toFixed(4)}`;
-                    window.sessionStorage.setItem(LOCATION_CACHE_KEY, label);
-                    renderLocationBadge(label);
                 } catch (_err) {
                     // Fail silently so storefront UX is never blocked
                 }
@@ -194,13 +168,4 @@
             { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
         );
     }
-
-    document.addEventListener('click', (event) => {
-        if (event.target.closest('.js-request-location')) {
-            event.preventDefault();
-            captureVisitorLocation(true);
-        }
-    });
-
-    captureVisitorLocation(false);
 })();

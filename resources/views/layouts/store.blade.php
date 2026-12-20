@@ -20,10 +20,7 @@
     @endphp
 
     <div class="ws-topbar py-2 text-center px-3">
-        <span>{{ $settings['announce_text'] ?? 'Chuyên bán sỉ (B2B) — Không bán lẻ · Tối thiểu từ 5 cái/mẫu' }} &middot; ZALO {{ $zaloDisplay }}</span>
-        <a href="javascript:void(0)" role="button" id="visitorLocationBadge" class="ms-2 text-white text-decoration-underline js-request-location d-none" style="font-size: 0.72rem;" title="Cập nhật vị trí của bạn">
-            <i class="bi bi-geo-alt-fill"></i> <span id="visitorLocationText"></span>
-        </a>
+        {{ $settings['announce_text'] ?? 'Chuyên bán sỉ (B2B) — Không bán lẻ · Tối thiểu từ 5 cái/mẫu' }} &middot; ZALO {{ $zaloDisplay }}
     </div>
 
     <header class="ws-header sticky-top">
