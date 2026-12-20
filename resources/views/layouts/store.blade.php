@@ -70,11 +70,11 @@
                     </nav>
                 </div>
 
-                <!-- Right: Direct Zalo Sỉ CTA -->
-                <div class="d-flex align-items-center">
+                <!-- Right: Direct Zalo Sỉ CTA (desktop only; mobile uses floating button) -->
+                <div class="d-none d-lg-flex align-items-center">
                     <a href="{{ $zaloHref }}" target="_blank" rel="noopener" class="ws-zalo-header-btn">
                         <img src="{{ asset('images/zalo-logo.svg') }}" alt="Zalo" class="ws-zalo-icon">
-                        <span class="d-none d-sm-inline">Zalo Sỉ</span>
+                        <span>Zalo Sỉ</span>
                     </a>
                 </div>
             </div>
