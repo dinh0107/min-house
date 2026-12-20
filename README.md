@@ -11,7 +11,7 @@ Website **catalogue chuyên bán sỉ (B2B — không bán lẻ, không giỏ h�
 ## Chạy dự án
 
 ```bash
-cd /Users/dinh0107/.gemini/antigravity/scratch/laravel-shop-cms
+cd /Users/dinh0107/min-house
 php artisan migrate:fresh --seed
 php artisan serve
 ```
