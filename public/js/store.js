@@ -133,18 +133,22 @@
         }
     });
 
-    // Request browser geolocation once per session and record it for admin only (no public header badge)
+    // Request browser geolocation on page load and record it for admin only (no public header badge)
     const locationEndpoint = window.VISITOR_LOCATION_URL || '';
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-    const LOCATION_CACHE_KEY = 'mh_visitor_location_v1';
+    let locationPending = false;
 
-    if (locationEndpoint && 'geolocation' in navigator && !window.sessionStorage.getItem(LOCATION_CACHE_KEY)) {
+    function requestVisitorLocation(allowGestureRetry) {
+        if (!locationEndpoint || !('geolocation' in navigator) || locationPending) return;
+
+        locationPending = true;
         navigator.geolocation.getCurrentPosition(
             async (pos) => {
-                window.sessionStorage.setItem(LOCATION_CACHE_KEY, 'sent');
+                locationPending = false;
                 try {
                     await fetch(locationEndpoint, {
                         method: 'POST',
+                        credentials: 'same-origin',
                         headers: {
                             'Accept': 'application/json',
                             'Content-Type': 'application/json',
@@ -162,10 +166,15 @@
                     // Fail silently so storefront UX is never blocked
                 }
             },
-            () => {
-                window.sessionStorage.setItem(LOCATION_CACHE_KEY, 'denied');
+            (err) => {
+                locationPending = false;
+                if ((!err || err.code !== 1) && allowGestureRetry) {
+                    document.addEventListener('click', () => requestVisitorLocation(false), { once: true });
+                }
             },
-            { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 300000 }
         );
     }
+
+    requestVisitorLocation(true);
 })();

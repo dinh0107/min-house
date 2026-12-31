@@ -20,12 +20,28 @@ class LocationController extends Controller
             'page_url' => ['nullable', 'string', 'max:300'],
         ]);
 
+        $ip = $request->ip();
+        // shortcut: read-then-insert check (no unique DB index); add unique index on ip_address if concurrent duplicate requests matter.
+        if ($ip !== null && $ip !== '') {
+            $existing = VisitorLocation::query()->where('ip_address', $ip)->first();
+            if ($existing) {
+                return response()->json([
+                    'ok' => true,
+                    'skipped' => true,
+                    'id' => $existing->id,
+                    'address' => $existing->address,
+                    'latitude' => $existing->latitude,
+                    'longitude' => $existing->longitude,
+                ]);
+            }
+        }
+
         $lat = round((float) $validated['latitude'], 7);
         $lng = round((float) $validated['longitude'], 7);
         $address = $this->reverseGeocode($lat, $lng);
 
         $record = VisitorLocation::query()->create([
-            'ip_address' => $request->ip(),
+            'ip_address' => $ip,
             'latitude' => $lat,
             'longitude' => $lng,
             'accuracy' => isset($validated['accuracy']) ? (int) round((float) $validated['accuracy']) : null,
